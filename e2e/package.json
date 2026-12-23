@@ -1,0 +1,13 @@
+{
+  "name": "proyectogeometria-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas E2E del proyecto ProyectoGeometria usando Playwright (spec.md, capitulo Pruebas E2E).",
+  "author": "Jorge Castro",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

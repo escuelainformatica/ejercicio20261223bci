@@ -1,0 +1,4 @@
+cl\escuelainformatica\proyectogeometria\ProyectoGeometriaApplication.class
+cl\escuelainformatica\proyectogeometria\services\CalculadoraServicio.class
+cl\escuelainformatica\proyectogeometria\controllers\CalculadoraController.class
+cl\escuelainformatica\proyectogeometria\models\Calculadora.class

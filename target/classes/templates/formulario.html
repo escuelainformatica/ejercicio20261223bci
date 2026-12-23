@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cálculo de Área y Perímetro</title>
+    <style>
+        /* Mensajes de error de validacion en color rojo. */
+        .error { color: #c62828; }
+    </style>
+</head>
+<body>
+
+    <h1>Cálculo de Área y Perímetro de un Rectángulo</h1>
+
+    <!-- Formulario enlazado al modelo Calculadora (alto y ancho). -->
+    <form th:action="@{/formulario}" th:object="${calculadora}" method="post">
+
+        <p>
+            <label for="alto">Alto:</label>
+            <input type="text" id="alto" th:field="*{alto}" />
+            <!-- Muestra el error de validacion del alto, si existe. -->
+            <span class="error" th:if="${#fields.hasErrors('alto')}" th:errors="*{alto}">Error</span>
+        </p>
+
+        <p>
+            <label for="ancho">Ancho:</label>
+            <input type="text" id="ancho" th:field="*{ancho}" />
+            <!-- Muestra el error de validacion del ancho, si existe. -->
+            <span class="error" th:if="${#fields.hasErrors('ancho')}" th:errors="*{ancho}">Error</span>
+        </p>
+
+        <p>
+            <button type="submit" name="boton1" value="area">Obtener Área</button>
+            <button type="submit" name="boton2" value="permitetro">Obtener Perímetro</button>
+        </p>
+
+    </form>
+
+    <!-- Etiquetas de resultados: muestran el valor calculado o "Sin calcular"
+         (por ejemplo, cuando la validacion de los datos falla). -->
+    <p>Área calculada: <span th:text="${area != null ? area : 'Sin calcular'}">Sin calcular</span></p>
+    <p>Perímetro obtenido: <span th:text="${perimetro != null ? perimetro : 'Sin calcular'}">Sin calcular</span></p>
+
+</body>
+</html>

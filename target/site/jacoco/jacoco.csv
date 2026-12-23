@@ -1,0 +1,5 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+ProyectoGeometria,cl.escuelainformatica.proyectogeometria.services,CalculadoraServicio,0,17,0,0,0,3,0,3,0,3
+ProyectoGeometria,cl.escuelainformatica.proyectogeometria,ProyectoGeometriaApplication,5,3,0,0,2,1,1,1,1,1
+ProyectoGeometria,cl.escuelainformatica.proyectogeometria.controllers,CalculadoraController,0,48,0,6,0,12,0,6,0,3
+ProyectoGeometria,cl.escuelainformatica.proyectogeometria.models,Calculadora,0,17,0,0,0,7,0,5,0,5

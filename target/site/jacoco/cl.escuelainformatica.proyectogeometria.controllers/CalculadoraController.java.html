@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CalculadoraController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProyectoGeometria</a> &gt; <a href="index.source.html" class="el_package">cl.escuelainformatica.proyectogeometria.controllers</a> &gt; <span class="el_source">CalculadoraController.java</span></div><h1>CalculadoraController.java</h1><pre class="source lang-java linenums">package cl.escuelainformatica.proyectogeometria.controllers;
+
+import cl.escuelainformatica.proyectogeometria.models.Calculadora;
+import cl.escuelainformatica.proyectogeometria.services.CalculadoraServicio;
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+/**
+ * Controlador web que gestiona el formulario de calculo de un rectangulo.
+ *
+ * &lt;p&gt;Atiende la ruta {@code /formulario} en dos modos: con GET muestra el
+ * formulario vacio por primera vez; con POST recibe los datos ingresados,
+ * los valida (numeros enteros mayores que cero), realiza el calculo
+ * solicitado (area o perimetro) delegando en {@link CalculadoraServicio}
+ * y vuelve a mostrar la vista {@code formulario.html} con los datos y el
+ * resultado, o con los mensajes de error si la validacion falla.&lt;/p&gt;
+ *
+ * @author Jorge Castro
+ * @version 1.0
+ */
+@Controller
+public class CalculadoraController {
+
+    /** Nombre de la vista (plantilla Thymeleaf) del formulario. */
+    private static final String VISTA_FORMULARIO = &quot;formulario&quot;;
+
+    /** Servicio con la logica de calculo (inyectado por constructor). */
+    private final CalculadoraServicio calculadoraServicio;
+
+    /**
+     * Constructor que inyecta el servicio de calculo.
+     *
+     * @param calculadoraServicio servicio que calcula area y perimetro
+     */
+<span class="fc" id="L41">    public CalculadoraController(CalculadoraServicio calculadoraServicio) {</span>
+<span class="fc" id="L42">        this.calculadoraServicio = calculadoraServicio;</span>
+<span class="fc" id="L43">    }</span>
+
+    /**
+     * Muestra el formulario vacio por primera vez.
+     *
+     * &lt;p&gt;Agrega al modelo un objeto {@link Calculadora} nuevo para el
+     * binding del formulario con Thymeleaf.&lt;/p&gt;
+     *
+     * @param model modelo de la vista
+     * @return el nombre de la vista {@code formulario}
+     */
+    @GetMapping(&quot;/formulario&quot;)
+    public String formulario(Model model) {
+<span class="fc" id="L56">        model.addAttribute(&quot;calculadora&quot;, new Calculadora());</span>
+<span class="fc" id="L57">        return VISTA_FORMULARIO;</span>
+    }
+
+    /**
+     * Procesa el formulario y realiza el calculo respectivo.
+     *
+     * &lt;p&gt;Primero valida los datos ingresados: el alto y el ancho deben ser
+     * numeros enteros mayores que cero. Si la validacion falla, vuelve a
+     * mostrar la vista con los mensajes de error, sin realizar calculos.&lt;/p&gt;
+     *
+     * &lt;p&gt;Si los datos son validos, segun el boton presionado: si se presiono
+     * {@code boton1} (valor {@code area}) calcula el area; si se presiono
+     * {@code boton2} (valor {@code permitetro}) calcula el perimetro. En
+     * ambos casos vuelve a mostrar la vista con los datos ingresados y el
+     * resultado obtenido.&lt;/p&gt;
+     *
+     * @param calculadora objeto con el alto y el ancho ingresados
+     * @param resultado resultado del binding y la validacion de los datos
+     * @param boton1 valor del boton de area o {@code null} si no se presiono
+     * @param boton2 valor del boton de perimetro o {@code null} si no se presiono
+     * @param model modelo de la vista
+     * @return el nombre de la vista {@code formulario}
+     */
+    @PostMapping(&quot;/formulario&quot;)
+    public String formulario(@Valid @ModelAttribute(&quot;calculadora&quot;) Calculadora calculadora,
+                             BindingResult resultado,
+                             @RequestParam(name = &quot;boton1&quot;, required = false) String boton1,
+                             @RequestParam(name = &quot;boton2&quot;, required = false) String boton2,
+                             Model model) {
+<span class="fc bfc" id="L86" title="All 2 branches covered.">        if (resultado.hasErrors()) {</span>
+<span class="fc" id="L87">            return VISTA_FORMULARIO;</span>
+        }
+<span class="fc bfc" id="L89" title="All 2 branches covered.">        if (&quot;area&quot;.equals(boton1)) {</span>
+<span class="fc" id="L90">            model.addAttribute(&quot;area&quot;, calculadoraServicio.obtenerArea(calculadora));</span>
+        }
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (&quot;permitetro&quot;.equals(boton2)) {</span>
+<span class="fc" id="L93">            model.addAttribute(&quot;perimetro&quot;, calculadoraServicio.obtenerPerimetro(calculadora));</span>
+        }
+<span class="fc" id="L95">        return VISTA_FORMULARIO;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

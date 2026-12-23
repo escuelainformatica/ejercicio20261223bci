@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CalculadoraServicio.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProyectoGeometria</a> &gt; <a href="index.source.html" class="el_package">cl.escuelainformatica.proyectogeometria.services</a> &gt; <span class="el_source">CalculadoraServicio.java</span></div><h1>CalculadoraServicio.java</h1><pre class="source lang-java linenums">package cl.escuelainformatica.proyectogeometria.services;
+
+import cl.escuelainformatica.proyectogeometria.models.Calculadora;
+import org.springframework.stereotype.Service;
+
+/**
+ * Servicio encargado de realizar los calculos geometricos (area y
+ * perimetro) sobre un objeto del modelo {@link Calculadora}.
+ *
+ * &lt;p&gt;Aplica el principio de responsabilidad unica (SRP): esta clase solo
+ * calcula; no muestra datos ni conoce la vista.&lt;/p&gt;
+ *
+ * @author Jorge Castro
+ * @version 1.0
+ */
+@Service
+<span class="fc" id="L17">public class CalculadoraServicio {</span>
+
+    /**
+     * Calcula el area de un rectangulo a partir de sus dimensiones.
+     *
+     * &lt;p&gt;Formula: {@code area = alto * ancho}.&lt;/p&gt;
+     *
+     * @param calculadora objeto con las dimensiones del rectangulo
+     * @return el area del rectangulo
+     */
+    public int obtenerArea(Calculadora calculadora) {
+<span class="fc" id="L28">        return calculadora.getAlto() * calculadora.getAncho();</span>
+    }
+
+    /**
+     * Calcula el perimetro de un rectangulo a partir de sus dimensiones.
+     *
+     * &lt;p&gt;Formula: {@code perimetro = 2 * (alto + ancho)}.&lt;/p&gt;
+     *
+     * @param calculadora objeto con las dimensiones del rectangulo
+     * @return el perimetro del rectangulo
+     */
+    public int obtenerPerimetro(Calculadora calculadora) {
+<span class="fc" id="L40">        return 2 * (calculadora.getAlto() + calculadora.getAncho());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>

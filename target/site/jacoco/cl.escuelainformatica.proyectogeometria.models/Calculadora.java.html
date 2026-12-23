@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Calculadora.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ProyectoGeometria</a> &gt; <a href="index.source.html" class="el_package">cl.escuelainformatica.proyectogeometria.models</a> &gt; <span class="el_source">Calculadora.java</span></div><h1>Calculadora.java</h1><pre class="source lang-java linenums">package cl.escuelainformatica.proyectogeometria.models;
+
+import jakarta.validation.constraints.Positive;
+
+/**
+ * Modelo que representa un rectangulo mediante sus dimensiones
+ * (alto y ancho).
+ *
+ * &lt;p&gt;Sirve como respaldo del formulario web (form backing bean) y como
+ * entrada para los calculos que realiza
+ * {@link cl.escuelainformatica.proyectogeometria.services.CalculadoraServicio}.&lt;/p&gt;
+ *
+ * &lt;p&gt;Validacion de los datos (spec.md, capitulo Modelo): cada dimension
+ * debe ser un numero entero (tipo {@code int}) y debe ser mayor que cero
+ * (restriccion {@code @Positive}).&lt;/p&gt;
+ *
+ * @author Jorge Castro
+ * @version 1.0
+ */
+<span class="fc" id="L20">public class Calculadora {</span>
+
+    /** Alto del rectangulo. Debe ser un entero mayor que cero. */
+    @Positive
+    private int alto;
+
+    /** Ancho del rectangulo. Debe ser un entero mayor que cero. */
+    @Positive
+    private int ancho;
+
+    /**
+     * Obtiene el alto del rectangulo.
+     *
+     * @return el alto del rectangulo
+     */
+    public int getAlto() {
+<span class="fc" id="L36">        return alto;</span>
+    }
+
+    /**
+     * Establece el alto del rectangulo.
+     *
+     * @param alto el nuevo alto del rectangulo
+     */
+    public void setAlto(int alto) {
+<span class="fc" id="L45">        this.alto = alto;</span>
+<span class="fc" id="L46">    }</span>
+
+    /**
+     * Obtiene el ancho del rectangulo.
+     *
+     * @return el ancho del rectangulo
+     */
+    public int getAncho() {
+<span class="fc" id="L54">        return ancho;</span>
+    }
+
+    /**
+     * Establece el ancho del rectangulo.
+     *
+     * @param ancho el nuevo ancho del rectangulo
+     */
+    public void setAncho(int ancho) {
+<span class="fc" id="L63">        this.ancho = ancho;</span>
+<span class="fc" id="L64">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
