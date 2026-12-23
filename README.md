@@ -9,6 +9,12 @@ Implementa un modelo de entrada con validaciones declarativas para: nombre del e
 
 Define un modelo o estructura de salida que contenga: nombre del equipo, consumo diario en kWh, consumo mensual en kWh (proyección a 30 días), costo mensual estimado y clasificación del nivel de consumo (BAJO, MODERADO o ALTO), redondeando los valores numéricos a dos decimales.
 
+* String nombreEquipo
+* double kwhDiario
+* double kwhMensual
+* double costoMensual
+* String nivelConsumo
+
 ## Lógica de Negocio (Servicio)
 Crea un componente de servicio que calcule el consumo diario, mensual y el costo total.
 
